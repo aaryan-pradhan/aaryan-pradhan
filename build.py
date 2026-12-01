@@ -27,6 +27,44 @@ STACK = [
     ("ML", ["PYTORCH", "SCIKIT-LEARN", "NUMPY", "SCIPY", "LIGHTGBM", "JUPYTER"]),
     ("TOOLS", ["DOCKER", "GIT", "LINUX MINT", "ARCH", "LATEX", "VITEST"]),
 ]
+# 16x16 logos in brand colours: Simple Icons (CC0) shrunk to 16px, except
+# C#, Java, BullMQ and LightGBM, drawn by hand. Each row is 4 hex digits.
+ICONS = {
+    "PYTHON": ("#3776AB", "07e00bf00ff007f07ffe7ffeffffffffffffffff7ffe7ffe0ff00ff00ff003c0"),
+    "C++": ("#00599C", "018007e01ff83e7c781e700e73de63fe63fe73de700e781e3e7c1ff807e00180"),
+    "C": ("#A8B9CC", "03e00ff81ffc3ffc7e3e7c1e7c00780078007c007c1e7e3e3ffe1ffc0ff807e0"),
+    "C#": ("#9B4F96", "0000000000001f003192603f60126012603f601231801f000000000000000000"),
+    "RUST": ("#000000", "03c00ff01db8300c7fe67ff6ee77cfe3cfe7ee777f7e780e381c1c380ff003c0"),
+    "JAVA": ("#ED8B00", "0000024004800240048000003ff03ff63ff23ff21fec0fc07ffe3ffc00000000"),
+    "TYPESCRIPT": ("#3178C6", "ffffffffffffffffffffffffffffc043f39ffb8ffbc3fbf3fbf9fb83fbc7ffff"),
+    "JAVASCRIPT": ("#F7DF1E", "fffffffffffffffffffffffffffffee7fe43fe4ffe47fe73fe79f0c3f8e7ffff"),
+    "R": ("#276DC3", "000000000ff03ffc7c06f1fbe1fde18fe1dd71fe3ffc1ffc03dc018e00000000"),
+    "BASH": ("#4EAA25", "00000000000000000002000e003e007e00fe00fe00be00de00bc00f800e00080"),
+    "REACT": ("#61DAFB", "00000c301188118813c81e784c32899189914c321e7813c8118811880c300000"),
+    "NODE": ("#5FA04E", "018006601c18300c400244f2451245c24472451a45f24402340c181802600180"),
+    "EXPRESS": ("#0A0A0A", "00000000ff00800080809a488100a110a02081489a0080048002ffff00000000"),
+    "DJANGO": ("#092E20", "01cc01cc01cc01c00fcc1fcc39cc39cc39cc39cc3fcc1fdc001c001c00380030"),
+    "TAILWIND": ("#06B6D4", "00000000000003c007e001f0007e003c3c007e000f8007e003c0000000000000"),
+    "VITE": ("#9135FF", "0ff81ff83ff87ff0ffe0ffe003ff07fe0ffc0ff81ff800f000e000c000800000"),
+    "FIREBASE": ("#DD2C00", "008001c002400220041004081e0c27042584248422842284318c11c80f7003c0"),
+    "POSTGRES": ("#4169E1", "2d740010000100010618000000020000400c070c2a0a15080000000000900060"),
+    "MONGODB": ("#47A248", "0000018003c007c007e007e007e00ff00ff007e007e007e003c0018000800000"),
+    "REDIS": ("#FF4438", "000007f81ffc3ffe3dce338e078e0ffc1ffc3ff13f037b8ef3fce1fc60f00000"),
+    "CELERY": ("#37814A", "fffffffff83ff00ff3dff3fff3fff3fff3fff3fff3fff3dff00ff83fffffffff"),
+    "BULLMQ": ("#E5383B", "000000008001c003700e3ffc7ffedffb1bd81ff80ff00bd007e0000000000000"),
+    "PYTORCH": ("#EE4C2C", "00000100030006200c001808300c2004600660066006300c300c18180ff003c0"),
+    "SCIKIT-LEARN": ("#F7931E", "000000000000000000f801fc03fc63fcf6fcfefaff4d7bf00000000000000000"),
+    "NUMPY": ("#013243", "018003c018183c3c018063c66006767676747e705e464e164e76067406600040"),
+    "SCIPY": ("#8CAAE6", "00000fe01ff8387c7bbcfbd8fbe2f9fefe3effdec3de19dc3c3c1ff80fe00000"),
+    "LIGHTGBM": ("#4CAF50", "0000000003c003c001801ff818183c3c3c3c18007c004400ee00ee0000000000"),
+    "JUPYTER": ("#F37626", "000c018827f00c38100000000000000000000000000018180ff003e038001000"),
+    "DOCKER": ("#6172FF", "0000000000003ee77efffeffff7eff98fff8fff8fff87ff03fe0000000000000"),
+    "GIT": ("#F03C2E", "018003c001e00cf01e783e3c7f1eff4fff4f7f7e3e7c1e780ff007e003c00180"),
+    "LINUX MINT": ("#86BE43", "07e01c38300c60064802cbf38a518a518a518811c81347e26006300c1c3807e0"),
+    "ARCH": ("#1793D1", "0000010001800380038003c007c00fe00fe01ef01c703c783c78701c40060000"),
+    "LATEX": ("#008080", "00000000200070007c00fe30fe707fe07fe07fc03fc01f801c00100000000000"),
+    "VITEST": ("#00FF74", "003f007f00fe00fc81fce1f8f3f8fff0fff0ffe0ffe07fc01f800f8003000100"),
+}
 
 # 5-wide pixel font, rows top to bottom; lowercase descends 2 rows.
 FONT = {
@@ -110,7 +148,8 @@ SPRITE_FILL = {"k": "#1b1b1b", "w": "#ffffff", "e": "#000000", "y": "#ffc400"}
 
 CSS = """
 svg{--paper:#ffffff;--ink:#111111;--grey:#8a8a8a}
-@media (prefers-color-scheme:dark){svg{--paper:#0d1117;--ink:#e6edf3;--grey:#6e7681}}
+@media (prefers-color-scheme:dark){svg{--paper:#0d1117;--ink:#e6edf3;--grey:#6e7681}.fd{fill:var(--ink)}}
+@media (prefers-color-scheme:light){.fl{fill:var(--ink)}}
 .p{fill:var(--paper)}.i{fill:var(--ink)}.g{fill:var(--grey)}
 .blink{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 """
@@ -131,6 +170,26 @@ def runs(rows, on):
             else:
                 c += 1
     return "".join(d)
+
+
+def faint(colour, paper):
+    """True when colour has under 1.5:1 contrast on paper, so a logo drawn in
+    it falls back to ink. The label beside it carries the meaning; the logo
+    only has to stay visible, so brand colours win down to near-invisible."""
+    def lum(c):
+        v = [int(c[i:i + 2], 16) / 255 for i in (1, 3, 5)]
+        r, g, b = [x / 12.92 if x <= 0.03928 else ((x + 0.055) / 1.055) ** 2.4 for x in v]
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b
+    lo, hi = sorted((lum(colour), lum(paper)))
+    return (hi + 0.05) / (lo + 0.05) < 1.5
+
+
+def icon(name, x, y):
+    colour, bits = ICONS[name]
+    rows = [f"{int(bits[i:i + 4], 16):016b}" for i in range(0, 64, 4)]
+    cls = " ".join(c for c, paper in (("fl", "#ffffff"), ("fd", "#0d1117")) if faint(colour, paper))  # papers from CSS
+    cls = f' class="{cls}"' if cls else ""
+    return f'<path fill="{colour}"{cls} transform="translate({x} {y})" d="{runs(rows, "1")}"/>'
 
 
 def width(s, scale=2):
@@ -318,7 +377,7 @@ def render(cal, today):
         tx = X + 132
         out.append(text(label, X, y + 5, "g"))
         for item in items:
-            w = width(item) + 16
+            w = width(item) + 37  # 7 pad, 16 logo, 6 gap, text, 8 pad
             if tx + w > X + CW:
                 line(h=ROW + 8)
                 tx = X + 132
@@ -335,7 +394,8 @@ def render(cal, today):
     for k, (tx, ty, item, w) in enumerate(tiles):
         delay = f"animation-delay:{k * slot:.2f}s"
         out.append(f'<rect class="tb" style="{delay}" x="{tx}" y="{ty + 1}" width="{w}" height="22"/>')
-        out.append(text(item, tx + 8, ty + 5, "tf").replace('class="tf"', f'class="tf" style="{delay}"'))
+        out.append(icon(item, tx + 7, ty + 4))
+        out.append(text(item, tx + 29, ty + 5, "tf").replace('class="tf"', f'class="tf" style="{delay}"'))
     line(left=rule, cls="g")
     line(left=f"LAST UPDATED {today.isoformat()}", right="END OF FILE", cls="g")
     y += 12
