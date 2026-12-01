@@ -290,9 +290,6 @@ def render(cal, today):
     line()
     line()
     line(left=rule, cls="g")
-    line()
-
-    line()
     line(center="EXHIBIT A: A YEAR OF CODE", cls="i")
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     line(left="365 DAYS, ONE PENGUIN", right="UPDATED DAILY", cls="i")
@@ -325,11 +322,9 @@ def render(cal, today):
         f'<g>{sprite(FEET[0], "i")}{discrete("visibility", frame_a, times).format(dur=T)}</g>'
         f'<g visibility="hidden">{sprite(FEET[1], "i", -1)}{discrete("visibility", frame_b, times).format(dur=T)}</g>'
         f'</g></g>')
-    y = gy + 91 + 12
-    line()
+    y = gy + 91 + 8
     line()
     line(left=rule, cls="g")
-    line()
 
     # About me: typed line by line, held, then typed again.
     line(center="EXHIBIT B: ABOUT ME", cls="i")
@@ -367,7 +362,6 @@ def render(cal, today):
                f'{discrete("y", [e[2] for e in events], ts).format(dur=T2)}</rect>')
     line()
     line(left=rule, cls="g")
-    line()
 
     # Stack: a selection box sweeps across the tiles, like pokerbot's speed toggle.
     line(center="EXHIBIT C: STACK", cls="i")
