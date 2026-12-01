@@ -4,11 +4,13 @@ pokerbot.sequoiacap.com. Light and dark themes live in the one file.
 
     python3 build.py        # needs GITHUB_TOKEN or a logged-in `gh`
 """
-import datetime, json, os, subprocess, urllib.request
+import base64, datetime, json, os, subprocess, urllib.request
 
 USER = "aaryan-pradhan"
 W, X, CW = 880, 60, 800      # canvas width, text column x, text column width
 ROW = 24                      # height of one numbered line
+LOGO, TILE = 40, 52            # stack logo (20px art at 2x) and its tile
+TILE_ROW = TILE + 10          # tile plus a 10px gap
 
 LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027", "BOMBAY 400076"]
 HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
@@ -20,6 +22,20 @@ BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
 CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
         "for (size_t i = 0; i < sizeof about; i++) dump(p[i]);"]
 PROMPT = "$ ./about"
+STACK = [
+    ("LANGUAGES", ["PYTHON", "C++", "C", "C#", "RUST", "GO", "JAVA", "TYPESCRIPT", "JAVASCRIPT", "HTML", "CSS",
+                   "R", "LUA", "BASH"]),
+    ("WEB", ["REACT", "NODE", "EXPRESS", "DJANGO", "TAILWIND", "VITE", "FIREBASE"]),
+    ("DATA", ["POSTGRES", "MONGODB", "REDIS", "CELERY", "BULLMQ"]),
+    ("ML", ["PYTORCH", "SCIKIT-LEARN", "NUMPY", "SCIPY", "LIGHTGBM", "JUPYTER"]),
+    ("TOOLS", ["DOCKER", "GIT", "LINUX MINT", "ARCH", "LATEX", "MAKE", "VITEST"]),
+]
+# 20x20 pixel-art logos in icons/, in official colours: shrunk from Devicon
+# (MIT, see icons/LICENSE-devicon) and Simple Icons (CC0, Celery and SciPy);
+# Bash, Lua, LaTeX, BullMQ, LightGBM and Make drawn by hand. Near-black
+# logos would vanish on the dark page, so they invert there.
+DARK_INVERT = {"RUST", "EXPRESS", "DJANGO"}
+
 # 5-wide pixel font, rows top to bottom; lowercase descends 2 rows.
 FONT = {
     "a": "..... ..... .###. ....# .#### #...# .#### ..... .....",
@@ -102,7 +118,7 @@ SPRITE_FILL = {"k": "#1b1b1b", "w": "#ffffff", "e": "#000000", "y": "#ffc400"}
 
 CSS = """
 svg{--paper:#ffffff;--ink:#111111;--grey:#8a8a8a}
-@media (prefers-color-scheme:dark){svg{--paper:#0d1117;--ink:#e6edf3;--grey:#6e7681}}
+@media (prefers-color-scheme:dark){svg{--paper:#0d1117;--ink:#e6edf3;--grey:#6e7681}.inv{filter:invert(1) hue-rotate(180deg)}}
 .p{fill:var(--paper)}.i{fill:var(--ink)}.g{fill:var(--grey)}
 .blink{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 """
@@ -123,6 +139,16 @@ def runs(rows, on):
             else:
                 c += 1
     return "".join(d)
+
+
+def icon(name, x, y, size):
+    """A logo from icons/, inlined so profile.svg stays one self-contained file."""
+    slug = name.lower().replace(" ", "-").replace("#", "sharp").replace("+", "p")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", slug + ".svg")
+    with open(path, "rb") as f:
+        data = base64.b64encode(f.read()).decode()
+    cls = ' class="inv"' if name in DARK_INVERT else ""
+    return f'<image{cls} x="{x}" y="{y}" width="{size}" height="{size}" href="data:image/svg+xml;base64,{data}"/>'
 
 
 def width(s, scale=2):
@@ -296,13 +322,38 @@ def render(cal, today):
     line()
     line(left=rule, cls="g")
 
+    # Stack: logo tiles; a selection box sweeps across them, like pokerbot's speed toggle.
+    line(center="EXHIBIT C: STACK", cls="i")
+    line()
+    tiles = []
+    for label, items in STACK:
+        tx = X + 132
+        out.append(text(label, X, y + 5, "g"))
+        for item in items:
+            if tx + TILE > X + CW:
+                line(h=TILE_ROW)
+                tx = X + 132
+            tiles.append((tx, y, item))
+            tx += TILE + 10
+        line(h=TILE_ROW)
+    slot, hold = 0.22, 6
+    D = len(tiles) * slot + hold
+    at = 100 * slot / D
+    css = [f"@keyframes hb{{0%{{fill:var(--ink)}}{at:.2f}%{{fill:var(--paper)}}}}",
+           f".tb{{fill:var(--paper);stroke:var(--ink);stroke-width:2;animation:hb {D:.2f}s steps(1) infinite}}"]
+    pad = (TILE - LOGO) // 2
+    for k, (tx, ty, item) in enumerate(tiles):
+        top = ty + 12 - TILE // 2  # centred on the row's line number
+        out.append(f'<rect class="tb" style="animation-delay:{k * slot:.2f}s" x="{tx}" y="{top}" width="{TILE}" height="{TILE}"/>')
+        out.append(icon(item, tx + pad, top + pad, LOGO))
+    line(left=rule, cls="g")
     line(left=f"LAST UPDATED {today.isoformat()}", right="END OF FILE", cls="g")
     y += 12
 
     glyphs = "".join(f'<path id="g{ord(c)}" d="{runs(rows.split(), "#")}"/>' for c, rows in FONT.items())
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {y}" width="{W}" height="{y}" '
             f'shape-rendering="crispEdges" role="img" aria-label="Aaryan Pradhan, IIT Kharagpur, class of 2027">'
-            f'<title>Aaryan Pradhan</title><style>{CSS}</style>'
+            f'<title>Aaryan Pradhan</title><style>{CSS}{"".join(css)}</style>'
             f'<defs>{glyphs}{"".join(defs)}</defs><rect class="p" width="{W}" height="{y}"/>{"".join(out)}</svg>')
 
 
