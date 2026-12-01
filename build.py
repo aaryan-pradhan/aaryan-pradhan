@@ -177,8 +177,7 @@ def fetch():
     return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 
-LEVEL = {"NONE": 0, "FIRST_QUARTILE": 1, "SECOND_QUARTILE": 2, "THIRD_QUARTILE": 3, "FOURTH_QUARTILE": 4}
-SHADE = [0.14, 0.4, 0.6, 0.8, 1]
+GHOST = 0.14
 
 
 def render(cal, today):
@@ -249,8 +248,8 @@ def render(cal, today):
     for c, w in enumerate(weeks):
         for d in w["contributionDays"]:
             cell = f'x="{gx + c * 13}" y="{gy + d["weekday"] * 13}" width="10" height="10"'
-            ghost.append(f'<rect {cell} opacity="{SHADE[0]}"/>')
-            lit.append(f'<rect {cell} opacity="{SHADE[LEVEL[d["contributionLevel"]]]}"/>')
+            ghost.append(f'<rect {cell} opacity="{GHOST}"/>')
+            lit.append(f'<rect {cell} opacity="{GHOST if d["contributionLevel"] == "NONE" else 1}"/>')
     T, walk = 16, 0.6
     times = [walk * k / len(weeks) for k in range(len(weeks) + 1)]
     walk = discrete("width", [k * 13 for k in range(len(weeks) + 1)], times).format(dur=T)
@@ -268,11 +267,6 @@ def render(cal, today):
         f'<g visibility="hidden">{sprite(FEET[1], "i", -1)}{discrete("visibility", frame_b, times).format(dur=T)}</g>'
         f'</g></g>')
     y = gy + 91 + 12
-    legend_y = y + 5
-    out.append(text("LESS", X, legend_y, "i"))
-    for i, s in enumerate(SHADE):
-        out.append(f'<rect class="i" x="{X + 60 + i * 16}" y="{legend_y + 2}" width="10" height="10" opacity="{s}"/>')
-    out.append(text("MORE", X + 60 + 5 * 16 + 6, legend_y, "i"))
     line()
     line()
     line(left=rule, cls="g")
