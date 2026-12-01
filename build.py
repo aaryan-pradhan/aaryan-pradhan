@@ -28,11 +28,11 @@ STACK = [
     ("WEB", ["REACT", "NODE", "EXPRESS", "DJANGO", "TAILWIND", "VITE", "FIREBASE"]),
     ("DATA", ["POSTGRES", "MONGODB", "REDIS", "CELERY", "BULLMQ"]),
     ("ML", ["PYTORCH", "SCIKIT-LEARN", "NUMPY", "SCIPY", "LIGHTGBM", "JUPYTER"]),
-    ("TOOLS", ["DOCKER", "GIT", "LINUX MINT", "ARCH", "LATEX", "VITEST"]),
+    ("TOOLS", ["DOCKER", "GIT", "LINUX MINT", "ARCH", "LATEX", "MAKE", "VITEST"]),
 ]
 # 20x20 pixel-art logos in icons/, in official colours: shrunk from Devicon
 # (MIT, see icons/LICENSE-devicon) and Simple Icons (CC0, Celery and SciPy);
-# Bash, Lua, LaTeX, BullMQ and LightGBM drawn by hand. Near-black
+# Bash, Lua, LaTeX, BullMQ, LightGBM and Make drawn by hand. Near-black
 # logos would vanish on the dark page, so they invert there.
 DARK_INVERT = {"RUST", "EXPRESS", "DJANGO"}
 
