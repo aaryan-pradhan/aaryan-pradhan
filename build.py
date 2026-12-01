@@ -322,7 +322,7 @@ def render(cal, today):
     line()
     line(left=rule, cls="g")
 
-    # Stack: logo tiles; a selection box sweeps across them, like pokerbot's speed toggle.
+    # Stack: bare logos; a light sweeps across them, like pokerbot's speed toggle.
     line(center="EXHIBIT C: STACK", cls="i")
     line()
     tiles = []
@@ -339,13 +339,18 @@ def render(cal, today):
     slot, hold = 0.22, 6
     D = len(tiles) * slot + hold
     at = 100 * slot / D
-    css = [f"@keyframes hb{{0%{{fill:var(--ink)}}{at:.2f}%{{fill:var(--paper)}}}}",
-           f".tb{{fill:var(--paper);stroke:var(--ink);stroke-width:2;animation:hb {D:.2f}s steps(1) infinite}}"]
+    # The lit tile fills with ink and its logo's colours invert; the group
+    # filter stacks on any dark-theme .inv filter of the logo inside it.
+    css = [f"@keyframes hb{{0%{{opacity:1}}{at:.2f}%{{opacity:0}}}}",
+           f"@keyframes hl{{0%{{filter:invert(1)}}{at:.2f}%{{filter:none}}}}",
+           f".tb{{fill:var(--ink);opacity:0;animation:hb {D:.2f}s steps(1) infinite}}",
+           f".tl{{animation:hl {D:.2f}s steps(1) infinite}}"]
     pad = (TILE - LOGO) // 2
     for k, (tx, ty, item) in enumerate(tiles):
         top = ty + 12 - TILE // 2  # centred on the row's line number
-        out.append(f'<rect class="tb" style="animation-delay:{k * slot:.2f}s" x="{tx}" y="{top}" width="{TILE}" height="{TILE}"/>')
-        out.append(icon(item, tx + pad, top + pad, LOGO))
+        delay = f'style="animation-delay:{k * slot:.2f}s"'
+        out.append(f'<rect class="tb" {delay} x="{tx}" y="{top}" width="{TILE}" height="{TILE}" rx="5"/>')
+        out.append(f'<g class="tl" {delay}>{icon(item, tx + pad, top + pad, LOGO)}</g>')
     line(left=rule, cls="g")
     line(left=f"LAST UPDATED {today.isoformat()}", right="END OF FILE", cls="g")
     y += 12
