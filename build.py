@@ -22,7 +22,8 @@ CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
         "for (size_t i = 0; i < sizeof about; i++) dump(p[i]);"]
 PROMPT = "$ ./about"
 STACK = [
-    ("LANGUAGES", ["PYTHON", "C++", "C", "C#", "RUST", "JAVA", "TYPESCRIPT", "JAVASCRIPT", "R", "BASH"]),
+    ("LANGUAGES", ["PYTHON", "C++", "C", "C#", "RUST", "GO", "JAVA", "TYPESCRIPT", "JAVASCRIPT", "HTML", "CSS",
+                   "R", "LUA", "BASH"]),
     ("WEB", ["REACT", "NODE", "EXPRESS", "DJANGO", "TAILWIND", "VITE", "FIREBASE"]),
     ("DATA", ["POSTGRES", "MONGODB", "REDIS", "CELERY", "BULLMQ"]),
     ("ML", ["PYTORCH", "SCIKIT-LEARN", "NUMPY", "SCIPY", "LIGHTGBM", "JUPYTER"]),
