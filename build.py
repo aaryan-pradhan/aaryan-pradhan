@@ -9,7 +9,8 @@ import base64, datetime, json, os, subprocess, urllib.request
 USER = "aaryan-pradhan"
 W, X, CW = 880, 60, 800      # canvas width, text column x, text column width
 ROW = 24                      # height of one numbered line
-TILE_ROW = 46                 # stack tile (34) plus a 12px gap
+LOGO, TILE = 40, 52            # stack logo (20px art at 2x) and its tile
+TILE_ROW = TILE + 10          # tile plus a 10px gap
 
 LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027", "BOMBAY 400076"]
 HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
@@ -29,10 +30,11 @@ STACK = [
     ("ML", ["PYTORCH", "SCIKIT-LEARN", "NUMPY", "SCIPY", "LIGHTGBM", "JUPYTER"]),
     ("TOOLS", ["DOCKER", "GIT", "LINUX MINT", "ARCH", "LATEX", "VITEST"]),
 ]
-# Logos in icons/: Devicon (MIT, see icons/LICENSE-devicon), Simple Icons
-# (CC0) for Celery and SciPy, BullMQ and LightGBM drawn by hand. Logos that
-# are near-black would vanish on the dark page, so they invert there.
-DARK_INVERT = {"RUST", "BASH", "EXPRESS", "DJANGO", "LATEX"}
+# 20x20 pixel-art logos in icons/, in official colours: shrunk from Devicon
+# (MIT, see icons/LICENSE-devicon) and Simple Icons (CC0, Celery and SciPy);
+# Bash, Lua, LaTeX, BullMQ and LightGBM drawn by hand. Near-black
+# logos would vanish on the dark page, so they invert there.
+DARK_INVERT = {"RUST", "EXPRESS", "DJANGO"}
 
 # 5-wide pixel font, rows top to bottom; lowercase descends 2 rows.
 FONT = {
@@ -139,9 +141,10 @@ def runs(rows, on):
     return "".join(d)
 
 
-def icon(name, x, y, size=24):
+def icon(name, x, y, size):
     """A logo from icons/, inlined so profile.svg stays one self-contained file."""
-    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", name.lower().replace(" ", "-") + ".svg")
+    slug = name.lower().replace(" ", "-").replace("#", "sharp").replace("+", "p")
+    path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "icons", slug + ".svg")
     with open(path, "rb") as f:
         data = base64.b64encode(f.read()).decode()
     cls = ' class="inv"' if name in DARK_INVERT else ""
@@ -319,7 +322,7 @@ def render(cal, today):
     line()
     line(left=rule, cls="g")
 
-    # Stack: a selection box sweeps across the tiles, like pokerbot's speed toggle.
+    # Stack: logo tiles; a selection box sweeps across them, like pokerbot's speed toggle.
     line(center="EXHIBIT C: STACK", cls="i")
     line()
     tiles = []
@@ -327,25 +330,22 @@ def render(cal, today):
         tx = X + 132
         out.append(text(label, X, y + 5, "g"))
         for item in items:
-            w = width(item) + 50  # 8 pad, 24 logo, 8 gap, text, 10 pad
-            if tx + w > X + CW:
+            if tx + TILE > X + CW:
                 line(h=TILE_ROW)
                 tx = X + 132
-            tiles.append((tx, y, item, w))
-            tx += w + 12
+            tiles.append((tx, y, item))
+            tx += TILE + 10
         line(h=TILE_ROW)
     slot, hold = 0.22, 6
     D = len(tiles) * slot + hold
     at = 100 * slot / D
     css = [f"@keyframes hb{{0%{{fill:var(--ink)}}{at:.2f}%{{fill:var(--paper)}}}}",
-           f"@keyframes hf{{0%{{fill:var(--paper)}}{at:.2f}%{{fill:var(--ink)}}}}",
-           f".tb{{fill:var(--paper);stroke:var(--ink);stroke-width:2;animation:hb {D:.2f}s steps(1) infinite}}",
-           f".tf{{fill:var(--ink);animation:hf {D:.2f}s steps(1) infinite}}"]
-    for k, (tx, ty, item, w) in enumerate(tiles):
-        delay = f"animation-delay:{k * slot:.2f}s"
-        out.append(f'<rect class="tb" style="{delay}" x="{tx}" y="{ty - 5}" width="{w}" height="34"/>')
-        out.append(icon(item, tx + 8, ty))
-        out.append(text(item, tx + 40, ty + 5, "tf").replace('class="tf"', f'class="tf" style="{delay}"'))
+           f".tb{{fill:var(--paper);stroke:var(--ink);stroke-width:2;animation:hb {D:.2f}s steps(1) infinite}}"]
+    pad = (TILE - LOGO) // 2
+    for k, (tx, ty, item) in enumerate(tiles):
+        top = ty + 12 - TILE // 2  # centred on the row's line number
+        out.append(f'<rect class="tb" style="animation-delay:{k * slot:.2f}s" x="{tx}" y="{top}" width="{TILE}" height="{TILE}"/>')
+        out.append(icon(item, tx + pad, top + pad, LOGO))
     line(left=rule, cls="g")
     line(left=f"LAST UPDATED {today.isoformat()}", right="END OF FILE", cls="g")
     y += 12
