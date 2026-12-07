@@ -17,8 +17,8 @@ HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
 ABOUT = [
     "i love math for its objectivity.",
     "indian national mathematics olympiad awardee.",
-    "perfect score, american mathematics competitions 10.",
-    "department rank 1 at iit kharagpur.",
+    "perfect score at the american mathematics competition.",
+    "department rank 1 at iit kharagpur; 10.0 sgpa, twice.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
 CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
