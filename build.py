@@ -22,6 +22,7 @@ ABOUT = [
     "candidate master on codeforces.",
     "goldman sachs india hackathon finalist, then summer intern there.",
     "imc prosperity: global rank 24.",
+    "two inter iit tech meet golds: ebullient securities and zelta.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
 CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
@@ -300,7 +301,7 @@ def render(cal, today):
     line(left=PROMPT, cls="g")
     data = b"".join(s.encode() + b"\0" for s in ABOUT)
     rows = [data[k:k + ROWB] for k in range(0, len(data), ROWB)]
-    T2, step, pitch = 15, 0.03, 42
+    T2, step, pitch = 20, 0.03, 42
     hx = X + CW - (ROWB - 1) * pitch - 22  # hex flush right; each char sits under its byte
     out.append(text("offset", X, y + 5, "g"))
     out += [text(f"{k:02x}", hx + k * pitch, y + 5, "g") for k in range(ROWB)]
