@@ -15,10 +15,9 @@ TILE_ROW = TILE + 8           # tile plus an 8px gap
 LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027", "BOMBAY 400076"]
 HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
 ABOUT = [
-    "i use arch btw, but mint was my first love",
-    "i write math notes like euclid: axioms, then proofs.",
-    "i love solving math: qualified inmo, perfect score on amc 10.",
-    "it carried over to kgp: department rank 1.",
+    "i love math for its objectivity.",
+    "inmo awardee. perfect score on amc 10. dept rank 1 at kgp.",
+    "i write notes like euclid; organized like a serial killer.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
 CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
