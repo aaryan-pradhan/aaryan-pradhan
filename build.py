@@ -17,7 +17,8 @@ HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
 ABOUT = [
     "i use arch btw, but mint was my first love",
     "i write math notes like euclid: axioms, then proofs.",
-    "i love solving math; it led to inmo and dept rank 1 at kgp.",
+    "i love solving math: qualified inmo, perfect score on amc 10.",
+    "it carried over to kgp: department rank 1.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
 CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
@@ -320,6 +321,15 @@ def render(cal, today):
     out.append(f'<rect class="i blink" width="10" height="14" x="{X}" y="{events[0][2]}">'
                f'{discrete("x", [e[1] for e in events], ts).format(dur=T2)}'
                f'{discrete("y", [e[2] for e in events], ts).format(dur=T2)}</rect>')
+    line()
+    # The same strings, decoded once and left on screen to read.
+    line(left="$ strings ./about", cls="g")
+    t, step = 1.0, 0.02
+    for s in ABOUT:
+        ty = y + (ROW - 14) // 2
+        out.append(typed(s, X, ty, "i", t, step, t + len(s) * step, repeat=False))
+        t += len(s) * step + 0.2
+        line()
     line()
     line(left=rule, cls="g")
 
