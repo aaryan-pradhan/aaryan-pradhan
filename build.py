@@ -19,8 +19,8 @@ ABOUT = [
     "indian national mathematics olympiad awardee.",
     "perfect score at the american mathematics competition.",
     "department rank 1 at iit kharagpur, 9.6 cgpa.",
-    "goldman sachs india hackathon finalist; summer intern there,",
-    "at the systematic volatility trading desk.",
+    "goldman sachs india hackathon finalist.",
+    "summer intern at systematic volatility trading desk.",
     "imc prosperity: global rank 24.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
