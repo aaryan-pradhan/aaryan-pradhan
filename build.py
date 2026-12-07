@@ -12,12 +12,12 @@ ROW = 24                      # height of one numbered line
 LOGO, TILE = 30, 40            # stack logo (20px art at 1.5x) and its tile
 TILE_ROW = TILE + 8           # tile plus an 8px gap
 
-LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027, DEPARTMENT RANK 1",
-              "INDIAN NATIONAL MATHEMATICS OLYMPIAD AWARDEE", "BOMBAY 400076"]
+LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027", "BOMBAY 400076"]
 HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
 ABOUT = [
     "i use arch btw, but mint was my first love",
     "i write math notes like euclid: axioms, then proofs.",
+    "i love solving math; it led to inmo and dept rank 1 at kgp.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
 CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
@@ -358,7 +358,7 @@ def render(cal, today):
 
     glyphs = "".join(f'<path id="g{ord(c)}" d="{runs(rows.split(), "#")}"/>' for c, rows in FONT.items())
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {y}" width="{W}" height="{y}" '
-            f'shape-rendering="crispEdges" role="img" aria-label="Aaryan Pradhan, IIT Kharagpur, class of 2027, department rank 1, Indian National Mathematics Olympiad awardee">'
+            f'shape-rendering="crispEdges" role="img" aria-label="Aaryan Pradhan, IIT Kharagpur, class of 2027">'
             f'<title>Aaryan Pradhan</title><style>{CSS}{"".join(css)}</style>'
             f'<defs>{glyphs}{"".join(defs)}</defs><rect class="p" width="{W}" height="{y}"/>{"".join(out)}</svg>')
 
