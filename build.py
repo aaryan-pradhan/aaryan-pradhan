@@ -16,8 +16,9 @@ LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027", "BOMBAY 400076"]
 HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
 ABOUT = [
     "i love math for its objectivity.",
-    "inmo awardee. perfect score on amc 10. dept rank 1 at kgp.",
-    "i write notes like euclid; organized like a serial killer.",
+    "indian national mathematics olympiad awardee.",
+    "perfect score, american mathematics competitions 10.",
+    "department rank 1 at iit kharagpur.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
 CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
