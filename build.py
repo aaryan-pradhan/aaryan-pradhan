@@ -12,7 +12,8 @@ ROW = 24                      # height of one numbered line
 LOGO, TILE = 30, 40            # stack logo (20px art at 1.5x) and its tile
 TILE_ROW = TILE + 8           # tile plus an 8px gap
 
-LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027", "BOMBAY 400076"]
+LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027",
+              "INDIAN NATIONAL MATHEMATICS OLYMPIAD AWARDEE", "BOMBAY 400076"]
 HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
 ABOUT = [
     "i use arch btw, but mint was my first love",
@@ -232,7 +233,7 @@ def render(cal, today):
     # Letterhead, on paper.
     for s in LETTERHEAD:
         line(left=s)
-    head_y = y - 3 * ROW
+    head_y = y - len(LETTERHEAD) * ROW
     blink = discrete("opacity", [0, 1, 0], [0, 0.96, 0.99]).format(dur=5)
     out.append(f'<g transform="translate({X + CW - 48} {head_y}) scale(4)">{sprite(FEET[0], "i")}'
                f'<path fill="#1b1b1b" opacity="0" d="M3 3h2v1h-2zM6 3h2v1h-2z">{blink}</path></g>')
@@ -357,7 +358,7 @@ def render(cal, today):
 
     glyphs = "".join(f'<path id="g{ord(c)}" d="{runs(rows.split(), "#")}"/>' for c, rows in FONT.items())
     return (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {W} {y}" width="{W}" height="{y}" '
-            f'shape-rendering="crispEdges" role="img" aria-label="Aaryan Pradhan, IIT Kharagpur, class of 2027">'
+            f'shape-rendering="crispEdges" role="img" aria-label="Aaryan Pradhan, IIT Kharagpur, class of 2027, Indian National Mathematics Olympiad awardee">'
             f'<title>Aaryan Pradhan</title><style>{CSS}{"".join(css)}</style>'
             f'<defs>{glyphs}{"".join(defs)}</defs><rect class="p" width="{W}" height="{y}"/>{"".join(out)}</svg>')
 
