@@ -18,7 +18,7 @@ ABOUT = [
     "i love math for its objectivity.",
     "indian national mathematics olympiad awardee.",
     "perfect score at the american mathematics competition.",
-    "department rank 1 at iit kharagpur, 9.56 cgpa.",
+    "department rank 1 at iit kharagpur, 9.6 cgpa.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
 CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
