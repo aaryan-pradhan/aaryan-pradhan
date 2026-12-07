@@ -20,7 +20,7 @@ ABOUT = [
     "perfect score at the american mathematics competition.",
     "department rank 1 at iit kharagpur, 9.6 cgpa.",
     "goldman sachs india hackathon finalist.",
-    "quant at systematic volatility trading desk at goldman.",
+    "quant intern at systematic volatility trading desk at goldman.",
     "imc prosperity: global rank 24.",
 ]
 BASE, ROWB = 0x7FFE2027, 16  # dump start address, bytes per row
