@@ -302,18 +302,13 @@ def render(cal, today):
     out.append(text("offset", X, y + 5, "g"))
     out += [text(f"{k:02x}", hx + k * pitch, y + 5, "g") for k in range(ROWB)]
     line()
-    t, events = 0.6, [(0, hx + 6, y + 1 + ROW)]
+    t, events = 0.6, [(0, hx, y + 5)]
     for r, row in enumerate(rows):
         ty = y + 5
         out.append(text(f"0x{BASE + r * ROWB:08x}", X, ty, "g"))
         hexes = "".join(text(f"{b:02x}", hx + k * pitch, ty, "i" if b else "g") for k, b in enumerate(row))
         out.append(reveal(hexes, hx, ty, len(row), pitch, t, step, T2, repeat=True))
-        line()
-        ty = y + 1
-        chars = "".join(text(chr(b), hx + k * pitch + 6, ty, "g") if b else text("\\0", hx + k * pitch, ty, "g")
-                        for k, b in enumerate(row) if b != 32)
-        out.append(reveal(chars, hx, ty, len(row), pitch, t, step, T2, repeat=True))
-        events += [(t + j * step, hx + j * pitch + 6, ty) for j in range(len(row) + 1)]
+        events += [(t + j * step, hx + j * pitch, ty) for j in range(len(row) + 1)]
         t += len(row) * step + 0.2
         line()
     assert t < T2, t
