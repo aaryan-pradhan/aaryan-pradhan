@@ -29,10 +29,8 @@ CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
 PROMPT = "$ ./about"
 STACK = [
     # 14 tiles fill a row edge to edge, so each row holds a multiple of 14.
-    ("LANGUAGES", ["PYTHON", "C++", "C", "C#", "RUST", "GO", "JAVA", "TYPESCRIPT", "JAVASCRIPT", "HTML", "CSS",
-                   "R", "LUA", "BASH",
-                   "KOTLIN", "SWIFT", "DART", "RUBY", "PHP", "SCALA", "HASKELL", "OCAML", "ELIXIR", "ZIG",
-                   "JULIA", "MATLAB", "FORTRAN", "VERILOG"]),
+    ("LANGUAGES", ["PYTHON", "C", "C++", "C#", "RUST", "GO", "OCAML", "JAVA", "KOTLIN", "TYPESCRIPT",
+                   "JAVASCRIPT", "RUBY", "MATLAB", "BASH"]),
     ("WEB", ["REACT", "NEXTJS", "VUE", "ANGULAR", "SVELTE", "NODE", "EXPRESS", "NESTJS", "DJANGO", "FLASK",
              "FASTAPI", "TAILWIND", "VITE", "GRAPHQL"]),
     ("DATA", ["POSTGRES", "MONGODB", "REDIS", "SQLITE", "DUCKDB", "CLICKHOUSE", "ELASTICSEARCH", "DYNAMODB",
@@ -44,7 +42,7 @@ STACK = [
 ]
 # 20x20 pixel-art logos in icons/, in official colours: shrunk from Devicon
 # (MIT, see icons/LICENSE-devicon) and Simple Icons (CC0, Celery, SciPy and
-# LangChain); Bash, Lua, LaTeX, BullMQ, LightGBM and Make drawn by hand.
+# LangChain); Bash, LaTeX, BullMQ, LightGBM and Make drawn by hand.
 # Near-black logos would vanish on the dark page, so they invert there.
 DARK_INVERT = {"RUST", "EXPRESS", "DJANGO", "FLASK", "GITHUB", "KAFKA", "PANDAS", "AWS"}
 
