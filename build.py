@@ -28,18 +28,25 @@ CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
         "for (size_t i = 0; i < sizeof about; i++) dump(p[i]);"]
 PROMPT = "$ ./about"
 STACK = [
+    # 14 tiles fill a row edge to edge, so each row holds a multiple of 14.
     ("LANGUAGES", ["PYTHON", "C++", "C", "C#", "RUST", "GO", "JAVA", "TYPESCRIPT", "JAVASCRIPT", "HTML", "CSS",
-                   "R", "LUA", "BASH"]),
-    ("WEB", ["REACT", "NODE", "EXPRESS", "DJANGO", "TAILWIND", "VITE", "FIREBASE"]),
-    ("DATA", ["POSTGRES", "MONGODB", "REDIS", "CELERY", "BULLMQ"]),
-    ("ML", ["PYTORCH", "SCIKIT-LEARN", "NUMPY", "SCIPY", "LIGHTGBM", "JUPYTER"]),
-    ("TOOLS", ["DOCKER", "GIT", "LINUX MINT", "ARCH", "LATEX", "MAKE", "VITEST"]),
+                   "R", "LUA", "BASH",
+                   "KOTLIN", "SWIFT", "DART", "RUBY", "PHP", "SCALA", "HASKELL", "OCAML", "ELIXIR", "ZIG",
+                   "JULIA", "MATLAB", "FORTRAN", "VERILOG"]),
+    ("WEB", ["REACT", "NEXTJS", "VUE", "ANGULAR", "SVELTE", "NODE", "EXPRESS", "NESTJS", "DJANGO", "FLASK",
+             "FASTAPI", "TAILWIND", "VITE", "GRAPHQL"]),
+    ("DATA", ["POSTGRES", "MONGODB", "REDIS", "SQLITE", "DUCKDB", "CLICKHOUSE", "ELASTICSEARCH", "DYNAMODB",
+              "FIREBASE", "SUPABASE", "KAFKA", "RABBITMQ", "CELERY", "BULLMQ"]),
+    ("ML", ["PYTORCH", "TENSORFLOW", "KERAS", "SCIKIT-LEARN", "LIGHTGBM", "HUGGING FACE", "LANGCHAIN", "NUMPY",
+            "PANDAS", "SCIPY", "PLOTLY", "OPENCV", "SPARK", "JUPYTER"]),
+    ("TOOLS", ["GIT", "GITHUB", "GITHUB ACTIONS", "DOCKER", "KUBERNETES", "AWS", "LINUX MINT", "ARCH", "NEOVIM",
+               "VS CODE", "LATEX", "MAKE", "CMAKE", "VITEST"]),
 ]
 # 20x20 pixel-art logos in icons/, in official colours: shrunk from Devicon
-# (MIT, see icons/LICENSE-devicon) and Simple Icons (CC0, Celery and SciPy);
-# Bash, Lua, LaTeX, BullMQ, LightGBM and Make drawn by hand. Near-black
-# logos would vanish on the dark page, so they invert there.
-DARK_INVERT = {"RUST", "EXPRESS", "DJANGO"}
+# (MIT, see icons/LICENSE-devicon) and Simple Icons (CC0, Celery, SciPy and
+# LangChain); Bash, Lua, LaTeX, BullMQ, LightGBM and Make drawn by hand.
+# Near-black logos would vanish on the dark page, so they invert there.
+DARK_INVERT = {"RUST", "EXPRESS", "DJANGO", "FLASK", "GITHUB", "KAFKA", "PANDAS", "AWS"}
 
 # 5-wide pixel font, rows top to bottom; lowercase descends 2 rows.
 FONT = {
