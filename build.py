@@ -29,8 +29,8 @@ CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
 PROMPT = "$ ./about"
 STACK = [
     # 14 tiles fill a row edge to edge, so each row holds a multiple of 14.
-    ("LANGUAGES", ["PYTHON", "C", "C++", "C#", "RUST", "GO", "OCAML", "JAVA", "KOTLIN", "TYPESCRIPT",
-                   "JAVASCRIPT", "RUBY", "MATLAB", "BASH"]),
+    ("LANGUAGES", ["PYTHON", "C", "C++", "C#", "RUST", "GO", "OCAML", "JAVA", "KOTLIN", "TYPESCRIPT", "R",
+                   "RUBY", "MATLAB", "BASH"]),
     ("WEB", ["REACT", "NEXTJS", "VUE", "ANGULAR", "SVELTE", "NODE", "EXPRESS", "NESTJS", "DJANGO", "FLASK",
              "FASTAPI", "TAILWIND", "VITE", "GRAPHQL"]),
     ("DATA", ["POSTGRES", "MONGODB", "REDIS", "SQLITE", "DUCKDB", "CLICKHOUSE", "ELASTICSEARCH", "DYNAMODB",
