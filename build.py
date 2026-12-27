@@ -261,7 +261,7 @@ def render(cal, today):
     line()
     line()
     line(left=rule, cls="g")
-    line(center="EXHIBIT A: A YEAR OF CODE", cls="i")
+    line(center="EXHIBIT A: A YEAR OF CODE [STATIC SCALE]", cls="i")
     days = [d for w in cal["weeks"] for d in w["contributionDays"]]
     line(left="365 DAYS, ONE PENGUIN", right="UPDATED DAILY", cls="i")
     line(left=f"CONTRIBUTIONS: {cal['totalContributions']:,}",
