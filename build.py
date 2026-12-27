@@ -130,6 +130,7 @@ CSS = """
 svg{--paper:#ffffff;--ink:#111111;--grey:#8a8a8a}
 @media (prefers-color-scheme:dark){svg{--paper:#0d1117;--ink:#e6edf3;--grey:#6e7681}.inv{filter:invert(1) hue-rotate(180deg)}}
 .p{fill:var(--paper)}.i{fill:var(--ink)}.g{fill:var(--grey)}
+.l1,.l2,.l3,.l4{fill:var(--ink)}.l1{opacity:.32}.l2{opacity:.52}.l3{opacity:.75}
 .blink{animation:blink 1.1s steps(1) infinite}@keyframes blink{50%{opacity:0}}
 """
 
@@ -198,7 +199,7 @@ def fetch():
     token = os.environ.get("GITHUB_TOKEN") or subprocess.run(
         ["gh", "auth", "token"], capture_output=True, text=True, check=True).stdout.strip()
     query = ('{user(login:"%s"){contributionsCollection{contributionCalendar{totalContributions '
-             'weeks{contributionDays{contributionCount contributionLevel weekday}}}}}}' % USER)
+             'weeks{contributionDays{contributionCount weekday}}}}}}' % USER)
     req = urllib.request.Request("https://api.github.com/graphql", json.dumps({"query": query}).encode(),
                                  {"Authorization": f"bearer {token}"})
     data = json.load(urllib.request.urlopen(req))
@@ -206,6 +207,7 @@ def fetch():
 
 
 GHOST = 0.14
+SHADES = [1, 5, 10, 15]  # smallest daily count for each shade; the legend prints these
 
 
 def render(cal, today):
@@ -274,12 +276,14 @@ def render(cal, today):
         for d in w["contributionDays"]:
             cell = f'x="{gx + c * 13}" y="{gy + d["weekday"] * 13}" width="10" height="10"'
             ghost.append(f'<rect {cell} opacity="{GHOST}"/>')
-            lit.append(f'<rect {cell} opacity="{GHOST if d["contributionLevel"] == "NONE" else 1}"/>')
+            level = sum(d["contributionCount"] >= s for s in SHADES)
+            if level:
+                lit.append(f'<rect class="l{level}" {cell}/>')
     T, walk = 16, 0.6
     times = [walk * k / len(weeks) for k in range(len(weeks) + 1)]
     walk = discrete("width", [k * 13 for k in range(len(weeks) + 1)], times).format(dur=T)
     defs.append(f'<clipPath id="walk"><rect x="{gx}" y="{gy}" height="91" width="0">{walk}</rect></clipPath>')
-    out.append(f'<g class="i">{"".join(ghost)}</g><g class="i" clip-path="url(#walk)">{"".join(lit)}</g>')
+    out.append(f'<g class="i">{"".join(ghost)}</g><g clip-path="url(#walk)">{"".join(lit)}</g>')
     py = gy - 30
     pos = [f"{gx - 34},{py}"] + [f"{gx + (k - 1) * 13 - 7},{py}" for k in range(1, len(weeks) + 1)]
     frame_a = ["visible" if k % 2 == 0 or k == len(weeks) else "hidden" for k in range(len(weeks) + 1)]
@@ -292,6 +296,15 @@ def render(cal, today):
         f'<g visibility="hidden">{sprite(FEET[1], "i", -1)}{discrete("visibility", frame_b, times).format(dur=T)}</g>'
         f'</g></g>')
     y = gy + 91 + 8
+    lx = gx + len(weeks) * 13 - 3
+    for level in range(len(SHADES), 0, -1):
+        label = f"{SHADES[level - 1]}+"
+        lx -= width(label)
+        out.append(text(label, lx, y + 5, "g"))
+        lx -= 16
+        out.append(f'<rect class="l{level}" x="{lx}" y="{y + 7}" width="10" height="10"/>')
+        lx -= 14
+    out.append(text("PER DAY:", lx - width("PER DAY:"), y + 5, "g"))
     line()
     line(left=rule, cls="g")
 
