@@ -9,8 +9,9 @@ import base64, datetime, json, os, subprocess, urllib.request
 USER = "aaryan-pradhan"
 W, X, CW = 880, 60, 800      # canvas width, text column x, text column width
 ROW = 24                      # height of one numbered line
-LOGO, TILE = 30, 40            # stack logo (20px art at 1.5x) and its tile
+LOGO, TILE = 40, 50            # stack logo (20px art at 2x) and its tile
 TILE_ROW = TILE + 8           # tile plus an 8px gap
+PITCH = 103                   # left edge of one tile to the next
 
 LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027", "BOMBAY 400076"]
 HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
@@ -28,23 +29,18 @@ CODE = ["auto* p = reinterpret_cast<unsigned char*>(&about);",
         "for (size_t i = 0; i < sizeof about; i++) dump(p[i]);"]
 PROMPT = "$ ./about"
 STACK = [
-    # 14 tiles fill a row edge to edge, so each row holds a multiple of 14.
-    ("LANGUAGES", ["PYTHON", "C", "C++", "C#", "RUST", "GO", "OCAML", "JAVA", "KOTLIN", "TYPESCRIPT", "R",
-                   "RUBY", "MATLAB", "BASH"]),
-    ("WEB", ["REACT", "NEXTJS", "VUE", "ANGULAR", "SVELTE", "NODE", "EXPRESS", "NESTJS", "DJANGO", "FLASK",
-             "FASTAPI", "TAILWIND", "VITE", "GRAPHQL"]),
-    ("DATA", ["POSTGRES", "MONGODB", "REDIS", "SQLITE", "DUCKDB", "CLICKHOUSE", "ELASTICSEARCH", "DYNAMODB",
-              "FIREBASE", "SUPABASE", "KAFKA", "RABBITMQ", "CELERY", "BULLMQ"]),
-    ("ML", ["PYTORCH", "TENSORFLOW", "KERAS", "SCIKIT-LEARN", "LIGHTGBM", "HUGGING FACE", "LANGCHAIN", "NUMPY",
-            "PANDAS", "SCIPY", "PLOTLY", "OPENCV", "SPARK", "JUPYTER"]),
-    ("TOOLS", ["GIT", "GITHUB", "GITHUB ACTIONS", "DOCKER", "KUBERNETES", "AWS", "LINUX MINT", "ARCH", "NEOVIM",
-               "VS CODE", "LATEX", "MAKE", "CMAKE", "VITEST"]),
+    # 7 tiles fill a row edge to edge, so each row holds a multiple of 7.
+    ("LANGUAGES", ["PYTHON", "C++", "C", "GO", "TYPESCRIPT", "MATLAB", "BASH"]),
+    ("WEB", ["REACT", "NODE", "EXPRESS", "DJANGO", "TAILWIND", "VITE", "FIREBASE"]),
+    ("DATA", ["POSTGRES", "MONGODB", "REDIS", "SQLITE", "DUCKDB", "CELERY", "RABBITMQ"]),
+    ("ML", ["PYTORCH", "TENSORFLOW", "KERAS", "HUGGING FACE", "SCIKIT-LEARN", "LIGHTGBM", "NUMPY"]),
+    ("TOOLS", ["GIT", "GITHUB", "DOCKER", "ARCH", "LINUX MINT", "VS CODE", "ZED"]),
 ]
 # 20x20 pixel-art logos in icons/, in official colours: shrunk from Devicon
-# (MIT, see icons/LICENSE-devicon) and Simple Icons (CC0, Celery, SciPy and
-# LangChain); Bash, LaTeX, BullMQ, LightGBM and Make drawn by hand.
+# (MIT, see icons/LICENSE-devicon) and Simple Icons (CC0, Celery and
+# Zed); Bash and LightGBM drawn by hand.
 # Near-black logos would vanish on the dark page, so they invert there.
-DARK_INVERT = {"RUST", "EXPRESS", "DJANGO", "FLASK", "GITHUB", "KAFKA", "PANDAS", "AWS"}
+DARK_INVERT = {"EXPRESS", "DJANGO", "GITHUB"}
 
 # 5-wide pixel font, rows top to bottom; lowercase descends 2 rows.
 FONT = {
@@ -361,7 +357,7 @@ def render(cal, today):
                 line(h=TILE_ROW)
                 tx = X + 132
             tiles.append((tx, y, item))
-            tx += TILE + 8
+            tx += PITCH
         line(h=TILE_ROW)
     slot, hold = 0.22, 6
     D = len(tiles) * slot + hold
