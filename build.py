@@ -9,9 +9,9 @@ import base64, datetime, json, os, subprocess, urllib.request
 USER = "aaryan-pradhan"
 W, X, CW = 880, 60, 800      # canvas width, text column x, text column width
 ROW = 24                      # height of one numbered line
-LOGO, TILE = 40, 50            # stack logo (20px art at 2x) and its tile
+LOGO, TILE = 30, 40            # stack logo (20px art at 1.5x) and its tile
 TILE_ROW = TILE + 8           # tile plus an 8px gap
-PITCH = 103                   # left edge of one tile to the next
+PITCH = 104                   # left edge of one tile to the next
 
 LETTERHEAD = ["AARYAN PRADHAN", "IIT KHARAGPUR, CLASS OF 2027", "BOMBAY 400076"]
 HELLO = "HI, I TINKER WITH OPEN-SOURCE SOFTWARE."
@@ -350,12 +350,12 @@ def render(cal, today):
     line()
     tiles = []
     for label, items in STACK:
-        tx = X + 132
+        tx = X + 136
         out.append(text(label, X, y + 5, "g"))
         for item in items:
             if tx + TILE > X + CW:
                 line(h=TILE_ROW)
-                tx = X + 132
+                tx = X + 136
             tiles.append((tx, y, item))
             tx += PITCH
         line(h=TILE_ROW)
